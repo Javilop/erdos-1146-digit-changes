@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Effective expansion by 3-smooth numbers},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-1146-digit-changes}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 1146\quad / \quad DIGIT CHANGES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Additive number theory}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Article and source on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\left\|#1\right\|}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gain}{\mathcal G}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Effective expansion by 3-smooth numbers\par}
+\medskip
+{\large Javi Lopez}\qquad 22 December 2026
+\end{center}
+
+\begin{abstract}
+Let $S_q$ consist of zero and the residues of the 3-smooth numbers up
+to $q=2^k$. For every subset of density $\beta$ modulo $q$, adding
+$S_q$ increases its density by at least
+$\beta(1-\beta)\exp(-(\log 2+o(1))\log k/\log\log\log k)$.
+The error is effective. We prove a corresponding estimate for prefixes
+in the Schnirelmann density problem and for binary digit changes in
+powers of three, uniformly in an odd multiplier. We start from Davis's
+triangle argument. A relation in an exceptional subspace forces a
+difference of two denominator exponents to take an exact value. This
+bounds the number of exceptional scales. To handle them without
+locating them, we find a smaller copy of the original counting problem
+next to each interior triangle.
+\end{abstract}
+
+\section{Results}
+
+Write $\A=\{0\}\cup\{2^i3^j:i,j\in\mathbb Z_{\ge0}\}$. The
+Schnirelmann density of a set of positive integers $B$ is
+$\sigma(B)=\inf_{N\ge1}\abs{B\cap[1,N]}/N$. Erd\H os problem
+1146 \cite{erdos} concerns the strict increase of every intermediate
+density under addition of $\A$, with zero adjoined to $B$.
+For any $\delta>0$ put
+\[
+  \Gain_\delta(t)=
+  \exp\left(-(\log 2+\delta)\frac{\log t}{\log\log\log t}\right)
+\]
+for sufficiently large $t$. Logs without a base are natural. All
+thresholds below are effectively computable. They can be extremely large.
+
+\begin{thm}\label{t:intro}
+Fix $\delta>0$.
+\begin{enumerate}
+\item For $q=2^k$, let $S_q$ be the image of $\A\cap[0,q]$
+in $\mathbb Z/q\mathbb Z$. If $k$ is sufficiently large in terms
+of $\delta$, then for all $X$ of density $\beta$,
+\[
+   \frac{\abs{X+S_q}-\abs X}{q}
+   \ \ge\ \beta(1-\beta)\Gain_\delta(k).
+\]
+\item If $\sigma(B)=\alpha\in(0,1)$, put $C=\A+(B\cup\{0\})$.
+For $N$ sufficiently large in terms of $\alpha,\delta$,
+\[
+    \frac{\abs{C\cap[1,N]}}N
+       \ \ge\ \alpha+\alpha(1-\alpha)\Gain_\delta(\log N).
+\]
+\end{enumerate}
+\end{thm}
+The gain for individual prefixes tends to zero. This does not give a
+strict gain for the infimum over prefixes.
+
+Set $\theta=\log_2 3$. For positive integers $H,p$, let
+$M_p(H)=\lceil512pH/\theta\rceil$ and define
+\[
+  F_p(H,a)=\#\left\{(h,j):1\le h\le H,\ 0\le j<M_p(H),\
+         \dist{\frac{a3^j}{2^h}}\ge\frac1{24}\right\},
+\]
+where $\dist{\cdot}$ denotes distance to the nearest integer and the pairs
+are integral. Throughout, $a$ is an arbitrary positive odd integer.
+
+\begin{thm}\label{t:grid}
+For every $\delta>0$ and all sufficiently large $H$ depending only
+on $\delta$,
+\[
+                     F_1(H,a)\ge H^2\Gain_\delta(H).
+\]
+In particular the first $m$ terms $a3^j$, $0\le j<m$, have at least
+$m^2\Gain_\delta(m)$ binary digit changes in total for all sufficiently
+large $m$, uniformly in $a$. One may count just the lowest
+$\lfloor m/512\rfloor$ positions.
+\end{thm}
+
+\paragraph{Relation to previous work.}
+Davis \cite{cube,subspace} proved $F_1(H,a)\gg_\eta H^{2-\eta}$
+for each fixed $\eta>0$, with an ineffective constant, and transferred
+that estimate to both settings in Theorem~\ref{t:intro}. See also the
+Fourier approach of G\'omez \cite{gomez}. The factor $\Gain_\delta(t)$
+is larger eventually than $t^{-\eta}$ for every fixed $\eta>0$.
+Here the exponent loss is a specified function and its range of
+validity can be bounded without knowing any exceptional subspace.
+
+Sections~\ref{s:tri} and \ref{s:int} recall Davis's construction and
+adapt the interval and averaging inequalities to a free parameter $p$.
+Our first additional step is Lemma~\ref{l:scales}, which counts the
+scales at which the interval inequality could fail, simultaneously
+for all arrays. The quantitative Subspace Theorem by itself does not
+bound their locations. Section~\ref{s:copy} deals with this difficulty.
+The smaller arrays have odd multipliers of their own, which is why the
+uniformity in Theorem~\ref{t:grid} matters. Section~\ref{s:transfer}
+gives the transfers, using only powers of two to control the ends of
+prefixes.
+
+\section{The triangles}\label{s:tri}
+Here are the facts about Davis's triangles \cite[Section 1]{cube}
+in the notation used below. Fix $p,H,a$, put $M=M_p(H)$, $L=M\theta$,
+$F=F_p(H,a)$, and use coordinates $(x,y)=(-h,j\theta)$. For every
+pair in the rectangle with distance strictly below $1/4$, let $m$ be
+the nearest integer and record $\xi=m2^h/3^j$ just once. Put
+\[
+  A=-u,\qquad B=v\theta,\qquad C=\log_2(4\abs{a-\xi}),
+       \qquad r=-A-B-C.
+\]
+Here $3^v$ is the reduced denominator of $\xi$ and $u$ is the
+2-adic order of its reduced numerator, capped at $H$. For $\xi=0$ use
+$u=H$, $v=0$. Since $h\ge1$ and $a$ is odd, $\xi\ne a$.
+The triangle $T_\xi$ has inequalities
+\[
+                   x\ge A,\quad y\ge B,\quad x+y\le-C.
+\]
+Its side $r$ is positive by the recording inequality, and $B<L$.
+As $\abs{a-\xi}\ge3^{-v}$, we have $A+r\le-2$, hence $r\le H$.
+At every grid point of this triangle strictly below the diagonal,
+$\xi 3^j/2^h$ is the unique nearest integer. Thus two triangles have
+disjoint interiors. Otherwise taking the larger lower bound in each
+coordinate gives such a grid point in both.
+
+The cell $[-h,-h+1]\times[j\theta,(j+1)\theta]$ of each pair
+uncounted by $F$ is covered, as $2^{x+y}\abs{a-\xi}$ increases by a
+factor of at most six. Thus the uncovered area in
+$[-H,0]\times[0,L]$ is at most $\theta F$. We use
+\begin{equation}\label{area}
+  \tfrac12\sum_\xi r^2\ge HL-\theta F,\qquad
+  \sum_\xi r\le H+F,\qquad F\ge M\ge H .
+\end{equation}
+For the middle bound, bases at $B=0$ use total length at most $H$.
+Each other base contains at least $r$ integral $x$ in $[A,A+r)$.
+The associated nearest integer at $j=v$ is prime to three, so the
+distance at $j=v-1$ is at least $(1-1/4)/3$. This charges distinct
+pairs by uniqueness at $v$. The last bound uses $h=1$.
+
+\section{How many scales can fail?}\label{s:int}
+From now on $p\ge32$ is a fixed integer and $K\ge 2^{p^2}$.
+On a vertical line $x=x_0$ missing the vertices, the intervals cut
+out by the triangles have left ends $B$ in the $y$ coordinate, right
+ends $-C-x_0$ and lengths $\lambda=-C-x_0-B$.
+Call a real scale $R\ge1$ \emph{bad} if, in any of the arrays above
+with these $p,K$, some nonempty collection on such a line satisfies
+\begin{equation}\label{bad}
+ R/K\le r_i\le R,\quad \lambda_i\ge r_i/p,\quad
+ W:=\max_i(-C_i-x_0)-\min_i B_i\le(p+1)R,\quad
+ \sum_i r_i> W+2R .
+\end{equation}
+We mark $b=2^j$, $j\in\mathbb Z_{\ge0}$, if $[b,2Kb]$ contains a bad
+scale. Let $\B(t)$ count marked $b\le t$.
+
+\begin{lem}\label{l:scales}
+With an effective implied constant depending only on $p$,
+$\B(\infty)\le\exp(O_p(K\log K))$.
+\end{lem}
+\begin{proof}
+Suppose \eqref{bad} holds for $n$ intervals. Number them by increasing
+$B_i$. Disjointness gives $n\le p(p+1)K$ and
+$B_{i+1}-B_i\ge R/(pK)$. The case $n=1$ is impossible.
+As in Davis's interval bound \cite{subspace},
+\[
+    P=-\min A_i-\min B_i-\min C_i
+      =W+x_0-\min A_i\le W+R .
+\]
+In dimension $d=n-1$ use the vector of differences $\xi_i-\xi_s$
+for $i\ne s$, rooted at a minimum $s$ of $C$. At infinity take its
+coordinates, at 2 take differences rooted at a minimum of $A$, and
+at 3 take differences rooted at a minimum of $B$. Each change of
+root is unimodular, with coefficients in $\{0,1,-1\}$. Denote the
+three systems by $L_{iv}$, using $v$ here for a place.
+
+At 2 each difference has absolute value at most $2^{A_i}$,
+and at 3 at most $2^{B_i}$, with the respective root omitted.
+At infinity $\abs{\xi_i-\xi_s}\le 2\abs{a-\xi_i}\le2^{C_i}$.
+The product of all these bounds is $2^{P-\sum r_i}<2^{-R}$.
+Multiplication by $2^{\max A_i}3^{\max v_i}$ clears denominators
+and leaves the product of values unchanged. Division by the
+resulting gcd can only decrease it by the product formula. Thus we
+have a primitive integral vector $z$ with
+\begin{equation}\label{prod}
+ \prod_{v=\infty,2,3}\ \prod_{i=1}^{d}|L_{iv}(z)|_v<2^{-R},
+ \qquad h:=\max_i|z_i|\le2^{\max A_i+\max B_i+\max C_i}
+                    \le2^{(p+1)R}.
+\end{equation}
+For the last estimate use $\max A_i\le x_0$,
+$\max B_i\le\min B_i+W$, $\max C_i\le-x_0-\min B_i$.
+If $d=1$ the product formula contradicts \eqref{prod}.
+
+Take $d\ge2$ and re-root $z$ at 1. The entries are now common
+multiples, by a single rational scalar, of $\xi_i-\xi_1$ for
+$i=2,\ldots,n$. Their 3-adic orders are a common constant minus
+$v_i$, since $v_i>v_1$. They are nonzero integers of size at most
+$2h$, so
+\begin{equation}\label{lower-height}
+                2h\ge3^{v_n-v_2}\ge 2^{R/(pK)}.
+\end{equation}
+For $R\ge2^{40}p^8 K^4$, this gives $h>\max(2,d^{2(p+1)d})$,
+using $d\le p(p+1)K$. Smaller $R$ mark only $O_p(\log K)$ bands.
+
+For clarity we give the discretization in the quantitative Subspace
+Theorem. Set $\rho=1/(2(p+1))$ and
+$\|z\|_v=\max_i|z_i|_v$. The numbers
+\[
+        \log_h \left(\frac{|L_{iv}(z)|_v}{\|z\|_v}\right)
+\]
+are nonpositive. This uses the choice of coordinates at infinity and
+integrality at the finite places. Their sum is less than $-d-2\rho$
+by \eqref{prod} and primitivity. Round them upwards to multiples
+of $\rho/(3d)$, then increase some entries, keeping them nonpositive
+and on the same mesh, until the sum equals $-d-\rho$. This is
+possible since the total rounding is at most $\rho$. There are at most
+$(1+3d(d+\rho)/\rho)^{3d}$ resulting patterns.
+
+Apply Evertse and Ferretti \cite[Theorem 3.1]{ef} for each pattern,
+over $\mathbb Q$ with $S=\{\infty,2,3\}$, their parameter $\rho$
+in place of $\varepsilon$, field degrees one, at most $3d$ distinct
+forms and determinants of absolute value one. Their modified heights
+of forms are at most two, and \eqref{lower-height} ensures the large
+height condition. The bound in their (3.10) is $\exp(O_p(d\log d))$
+or smaller. Thus, for each dimension and choice of roots, all possible
+vectors are in at most $\exp(O_p(d\log d))$ proper rational subspaces.
+
+In each such subspace fix one nontrivial rational linear relation,
+written in coordinates rooted at 1 as
+\[
+               \sum_{i=2}^{n} e_i(\xi_i-\xi_1)=0 .
+\]
+Two nonzero summands must tie for least 3-adic order. For some
+$i>j\ge2$ this gives
+\[
+ \frac R{pK}\le
+ \theta\big(\ord_3 e_i-\ord_3 e_j\big)
+       =B_i-B_j\le(p+1)R .
+\]
+For this relation and pair the middle value is fixed. Possible $R$
+therefore have ratio at most $p(p+1)K$, marking at most
+$O_p(\log K)$ dyadic bands even after the enlargement to $[b,2Kb]$.
+Summing over pairs, roots and dimensions proves the lemma.
+\end{proof}
+
+\subsection*{Averaging on the other scales}
+
+Put $\eps=(1+32/p)/\log_2 K$, so $0<\eps\le 2/p^2$. Write
+$Z=\sum_\xi r^{2-\eps}$ and let $E$ be the part of $Z$ from sides
+$r<1$ and from sides in $[b,2b)$ for marked $b$.
+
+\begin{lem}\label{l:cost}
+If $H$ is not bad, then $100 H^{2-\eps}\le 4F+E$.
+\end{lem}
+\begin{proof}
+We detail the averaging argument of \cite{subspace} since the
+constants determine the rate. For $R\ge1$ put $T=\min(R,H)$.
+Whenever $T$ is not bad,
+\begin{align}
+ (1-1/p)\sum_{R/K\le r\le R} r^2
+  \le (1+2/p)\left(\theta F+\tfrac12\sum_{r\le R}r^2\right)
+          +4HT+2T\sum_{r>R}r.                         \label{aver}
+\end{align}
+Indeed, on a vertical line retain the intervals of the indicated
+sizes with $\lambda\ge r/p$. They lie in $[0,L+T]$. Remove from this
+segment the interiors of the $J$ intervals with $r>R$, leaving length
+$U$ in at most $1+J$ nondegenerate components. In each component, group
+the retained intervals in order, starting a new group exactly when
+the span would exceed $(p+1)T$. Consecutive starts within a component
+differ by more than $pT$, since an interval has length at most $T$.
+There are at most $U/(pT)+1+J$ groups. Each retained side lies between
+$T/K$ and $T$, so the sum of the sides in one group is at most its
+span plus $2T$. Hence the total on this line is at most
+$(1+2/p)U+2T(1+J)$.
+
+Integrate in $x_0$ across $[-H,0]$. Each retained size contributes its
+side over width $(1-1/p)r$. The integral of $J$ is at most
+$\sum_{r>R}r$. The integral of $U$ is at most the uncovered area plus
+the areas of triangles of side at most $R$, plus $HT$ for the top
+strip. This proves \eqref{aver}.
+
+Integrate \eqref{aver} against $\eps R^{-1-\eps}\,dR$ over the
+union of the intervals $[r,Kr]$ for sides contributing to $Z-E$.
+Every scale here is allowed by the definition of a mark and the
+assumption on $H$. The left side becomes at least
+$(1-1/p)(1-K^{-\eps})(Z-E)$. On the right each smaller side enters
+for $R\ge r$. Also
+\[
+  \int_0^\infty \eps R^{-1-\eps}T\,dR
+   =\frac{H^{1-\eps}}{1-\eps},
+  \qquad
+  \int_0^r \eps R^{-1-\eps}T\,dR
+   \le\frac{\eps r^{1-\eps}}{1-\eps}.
+\]
+It follows that
+\begin{align*}
+ \left((1-1/p)(1-K^{-\eps})-\frac{1+2/p}{2}
+                         -\frac{2\eps}{1-\eps}\right) Z
+       \le 2F+5H^{2-\eps}+E .
+\end{align*}
+The coefficient is at least $5/p$. Indeed
+$K^{-\eps}=2^{-1-32/p}\le(1-16/p)/2$ by convexity on $[0,1]$
+of $x\mapsto 2^{-x}$, and $2\eps/(1-\eps)\le5/p^2$.
+Now $Z\ge2H^{-\eps}(HL-\theta F)$ by \eqref{area}, and
+$L\ge512pH$. Substitution gives the stated, weaker inequality.
+\end{proof}
+
+\section{An array beside a triangle}\label{s:copy}
+
+The improvement so far bounds the number of marked bands. It would
+not suffice to discard all scales below the last mark. We instead pay
+a bounded factor, depending on $p$, for each marked band encountered.
+
+\begin{lem}\label{l:copy}
+Let $4096p\le b\le H$ be dyadic, and set $s=\lfloor b/(4096p)\rfloor$.
+For the triangles of side $b\le r<2b$ satisfying
+\[
+                  u\le H-b,\qquad v\theta\le L-b
+\]
+we have
+\[
+   \sum_{\xi} r^{2-\eps}
+    \le 72 b^{2-\eps}\frac{F_p(H,a)}{\min_{m\ {\rm positive\ odd}}F_p(s,m)} ,
+\]
+where the sum is restricted to these triangles. The other triangles
+of this band contribute at most $3200pH b^{1-\eps}$.
+\end{lem}
+
+\begin{proof}
+For each interior triangle in the lemma, the cap on $u$ is inactive.
+Consequently $m=\xi3^v/2^u$ is a positive odd integer. Use the
+rectangle of pairs
+\[
+  (h,j)=(u+i,v+\ell),\qquad 1\le i\le s,\quad
+                       0\le\ell<M_p(s).
+\]
+It lies inside the parent array since
+$\ell\theta<512ps\le b/8$. The identity defining $r$ gives
+\[
+  \left|\frac{a3^{v+\ell}}{2^{u+i}}
+        -\frac{m3^\ell}{2^i}\right|
+   =\frac{2^{-r+\ell\theta}}{4\cdot2^i}
+   \le \frac{2^{-7b/8}}{4\cdot2^i}
+   <\frac1{24\cdot2^i}.
+\]
+A dyadic rational with denominator dividing $2^i$ whose distance
+to the integers is at least $1/24$ exceeds that threshold by at least
+$1/(24\cdot2^i)$. In fact $2^i$ is not divisible by three.
+Every pair counted by $F_p(s,m)$ therefore gives a pair counted by
+$F_p(H,a)$.
+
+\begin{center}
+\begin{minipage}{0.46\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ink!60,->] (-2.45,0)--(3.14,0) node[below] {$x$};
+\draw[ink!60,->] (0,-.25)--(0,2.95) node[left] {$y$};
+\filldraw[fill=teal!11,draw=teal,line width=.9pt]
+    (0,0)--(2.6,0)--(0,2.6)--cycle;
+\node[teal] at (.8,.82) {$T_\xi$};
+\filldraw[fill=ink!10,draw=ink,line width=.8pt] (-1.68,0) rectangle (0,.58);
+\foreach \x in {-.42,-.84,-1.26,-1.68}{
+ \foreach \y in {0,.18,.36,.54}{\fill[ink] (\x,\y) circle (.85pt);}}
+\draw[ink] (-1.3,1.22)--(-.84,.7);
+\node[ink] at (-1.35,1.49) {smaller array};
+\fill[teal] (0,0) circle (1.7pt);
+\node[below=4pt] at (0,0) {$(-u,v\theta)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.50\linewidth}
+\small\color{ink}
+\textbf{Figure 1.} In the coordinate $x=-h$, the larger denominators
+lie to the left. The array starts one column left of the corner, on
+the same bottom row. Its row span is less than $b/8$.
+The horizontal and vertical margins are exaggerated for clarity.
+\end{minipage}
+\end{center}
+
+A fixed parent pair appears in at most 18 of these rectangles.
+Indeed their triangle corners $(-u,v\theta)$ lie within a box of
+width and height at most $b$ fixed by the pair. All the corresponding
+triangles then lie in a box of side $3b$, have disjoint interiors
+and have area at least $b^2/2$. Multiply this multiplicity by
+$(2b)^{2-\eps}\le 4b^{2-\eps}$ for the first assertion.
+
+If either margin fails, the triangle lies in the leftmost or topmost
+strip of width $3b$ in $[-H,0]\times[0,L+2b]$ (intersect the strips
+with the box). These strips have combined area at most $1600pHb$,
+since $L\le514pH$. Use $r^{2-\eps}\le b^{-\eps}r^2$ to conclude.
+\end{proof}
+
+\begin{lem}\label{l:iteration}
+For all $H$ and positive odd $a$,
+\[
+           H^{2-\eps}\le D^{1+\B(H)} F_p(H,a),
+           \qquad D=2^{100}p^8 .
+\]
+\end{lem}
+\begin{proof}
+Use strong induction on $H$, uniformly in $a$. The estimate is
+immediate for $H\le2^{14}p^2$ by \eqref{area}. If a marked $b$ lies in
+$(H/(4096p^2),H]$, put $H'=b/2$. Then $\B(H')<\B(H)$,
+$F_p(H',a)\le F_p(H,a)$ and $(H/H')^2\le(8192p^2)^2\le D$.
+The assertion follows by induction.
+
+In the remaining case $H$ is not bad, since otherwise the dyadic band
+containing it would be marked. Apply Lemma~\ref{l:cost}. Sides below
+$4096p$ cost at most $8192pF$ by \eqref{area}. For the marked bands
+with $b\ge4096p$, the strip contributions from Lemma~\ref{l:copy} sum to
+at most
+\[
+  3200pH\,\frac{(H/(4096p^2))^{1-\eps}}{1-2^{-(1-\eps)}}
+       \le 4 H^{2-\eps}.
+\]
+Here one can use $\eps\le1/512$ and $p^{2\eps-1}\le1$.
+For the interiors, $s\ge b/(8192p)$ and $\B(s)+1\le\B(b)$.
+Applying induction in Lemma~\ref{l:copy}, the contribution per band
+is at most
+\[
+    72(8192p)^2 D^{\B(b)}F\le 2^{33}p^2 D^{\B(b)}F .
+\]
+The marks have distinct indices $\B(b)$, so
+\[
+   96 H^{2-\eps}\le (4+8192p)F
+           + 2^{33}p^2 F\sum_{j=0}^{\B(H)}D^j
+          \le (4+8192p+2^{34}p^2 D^{\B(H)})F .
+\]
+This proves the induction step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:grid}]
+For fixed $p$ take, with $y=\log\log H$,
+\[
+                     K=\left\lfloor y/(\log y)^2\right\rfloor .
+\]
+This exceeds $2^{p^2}$ eventually. By Lemma~\ref{l:scales},
+\[
+ (1+\B(\infty))\log D
+     \le \exp(O_p(y/\log y))
+     =o_p\left(\frac{\log H}{\log\log\log H}\right).
+\]
+Since $\log K\sim\log\log\log H$, use
+$F_1(H,a)\ge F_p(\lfloor H/p\rfloor,a)$ in Lemma~\ref{l:iteration}
+with this same $K$. This gives
+\[
+  \log\frac{H^2}{F_1(H,a)}
+   \le \big((1+32/p)\log 2+o_p(1)\big)
+                         \frac{\log H}{\log\log\log H}.
+\]
+Choose $p$ sufficiently large in terms of $\delta$, then take $H$
+sufficiently large. The constants above use only the explicit count
+of subspaces in \cite{ef}, elementary counts and inequalities.
+
+For binary changes use $H=\lfloor m/512\rfloor$ so $M_1(H)\le m$.
+The fractional part of $a3^j/2^h$ in $[1/4,3/4)$ indicates a change
+between positions $h-1$ and $h-2$, counting from zero with a zero
+below the units bit. From distance at least $1/24$, at most four
+doublings reach that interval. Before reaching distance $1/4$ the
+distance doubles, and a hit at $3/4$ needs only one further step.
+The odd numerator ensures a hit by $h=1$. At most five pairs in one
+row map to the same change. Even discarding the padded comparison
+in each row loses only $m$ changes. Use the first assertion with
+$\delta/2$, which absorbs all these losses.
+\end{proof}
+
+\section{Transfers and a comparison in the reverse direction}\label{s:transfer}
+
+For $q=2^k$ write $T_q=\A\cap[1,q]$. In the notation of
+G\'omez \cite{gomez} let
+\[
+  \lambda(q,\omega)=\max_{\mu}\min_{\dist{\gamma}\ge\omega/q}
+           \sum_{s\in T_q} \mu(s)\,4\sin^2(\pi s\gamma),
+\]
+where $\mu$ ranges over probability distributions on $T_q$ and
+$\gamma$ ranges over $\mathbb R/\mathbb Z$. Write
+$f(H)=\min_a F_1(H,a)$ over the allowed multipliers.
+
+\begin{thm}\label{t:compare}
+For $k\ge 1024$ and $1\le\omega\le 2^{k/2}$ one has, with absolute
+effective constants,
+\[
+   \left(1+\sum_{\substack{H\le k\\H\text{ a power of }2}}
+                   \frac{H^2}{f(H)}\right)^{-1}
+          \ll\lambda(2^k,1)\le\lambda(2^k,\omega)
+          \ll\frac{f(k)}{k^2}.
+\]
+\end{thm}
+
+\begin{proof}
+For the lower bound we use Davis's grouping by denominator
+\cite{cube}, allowing an extra six binary places for
+rounding. Round $\gamma$ to the nearest multiple of $2^{-k-6}$.
+Since $\dist{\gamma}\ge2^{-k}$ the result is nonzero modulo one.
+Write it as $a/2^d$ in lowest terms, $1\le d\le k+6$. All phases
+$s\gamma$, $s\le2^k$, change by at most $1/128$.
+
+For each $d>k-512$, give one unit of mass to $s=2^{d-6}$.
+At the rounded frequency the distance is at least $1/64$, so the
+unrounded distance is at least $1/128$. For $d\le k-512$, group
+the denominators by the largest power of two $H$ not exceeding
+$\min(d,(k-d)/512)$. For a fixed $H$, possible $d$ belong to
+$[H,2H)$ or $(k-1024H,k-512H]$. Give mass $1/f(H)$ to each pair
+\[
+      i\in\bigcup_{d\text{ in group}}\{d-H,\ldots,d-1\},
+          \qquad 0\le j<M_1(H)
+\]
+at $s=2^i3^j$, adding masses on coincidences. There are $O(H^2)$
+pairs, and $s\le2^k$ since $j\theta<512H$. Taking $i=d-h$ shows
+that at least $f(H)$ pairs for this frequency give unrounded distance
+at least $1/24-1/128$. The total cost before normalization is
+therefore bounded below by an absolute positive constant for each
+frequency. Dividing by the total mass proves the first inequality.
+
+For the upper bound choose $a$ giving $f(k)$. Take a random frequency
+$\gamma=a3^j/2^d$ with $1\le d\le\lfloor k/2\rfloor$ and $0\le j<k$
+independent uniform integers. Its distance is at least $2^{-k/2}$.
+For any $s=2^i3^b\in T_q$, the phase is integral if $i\ge d$.
+On the other pairs the translation
+$(d,j)\mapsto(d-i,j+b)$ is injective into the array for $F_1(k,a)$,
+since $b\le k/\theta$. In a fixed row put
+$u_h=\dist{a3^j/2^h}$. Then $u_1=1/2$ and $u_{h+1}$ equals
+$u_h/2$ or $(1-u_h)/2$. From each counted site up to but excluding the
+next counted site, the sum of squares is at most
+$\sum_{\ell\ge0}4^{-\ell}/4=1/3$. Hence
+\[
+  \mathbb E\,4\sin^2(\pi s\gamma)
+       \le \frac{4\pi^2 f(k)}{3k\lfloor k/2\rfloor}.
+\]
+Average this inequality against any $\mu$ and bound its minimum
+by the expectation. The middle inequality is monotonicity in $\omega$.
+\end{proof}
+
+In particular the lower bound on $\lambda(2^k,1)$ is at least
+$\Gain_\delta(k)$ for large $k$, using Theorem~\ref{t:grid} with
+$\delta/2$, eventual monotonicity and $O(\log k)$ summands.
+In the reverse direction, a uniform positive lower bound for
+$\lambda(2^k,\omega)$ at any fixed $\omega$ requires $f(k)\gg k^2$.
+There is also a consequence using the near-converse of G\'omez
+\cite[Theorem 3]{near}. Under that result, essentiality implies
+$f(k)\gg k^2/\log k$ for every sufficiently large $k$,
+since essentiality gives $\lambda(M,\omega)\gg1/\log\log M$
+at some fixed $\omega$ for all large $M$.
+This last implication is separate from the proofs of our estimates.
+
+\begin{proof}[Proof of Theorem~\ref{t:intro}]
+First let $\mu$ attain $\lambda(q,1)$. By Parseval with normalized
+counting measure on $\mathbb Z/q\mathbb Z$,
+\begin{align*}
+ \frac{\abs{X+S_q}-\abs X}{q}
+   &\ge\sum_s\mu(s)\,\frac{\abs{(X+s)\dif X}}{q}\\
+   &=\tfrac12\sum_{\gamma\ne0}|\widehat{1_X}(\gamma)|^2
+                         \sum_s \mu(s)4\sin^2(\pi s\gamma)
+   \ge\tfrac12\beta(1-\beta)\lambda(q,1),
+\end{align*}
+where the frequencies are multiples of $1/q$. This gives the first
+assertion by decreasing $\delta$ in the bound for $\lambda$.
+
+For the second assertion use the two adjacent blocks from
+\cite{cube}. Put $E_N=\abs{C\cap[1,N]}-\alpha N$ and
+$D(t)=\abs{B\cap[1,t]}-\alpha t$. We have
+$\abs{(C\dif B)\cap[1,N]}\le E_N$. For any $0\le t\le N$ truncate
+$N-t$ after its first $\ell=\lceil 3\log_2\log N\rceil$ leading
+binary positions, giving a sum $s\le N-t$ of at most $\ell$ powers
+of two, with $N-t-s\le 2N/(\log N)^3=:\Delta$. Translate
+$B\cap[1,t]$ successively by these powers, discarding points outside
+$B$ after each step. Each step loses at most $E_N$ points. The
+survivors and $B\cap[1,s]$ are disjoint subsets of $B\cap[1,N]$,
+so
+\[
+           0\le D(t)\le(\ell+1)E_N+\Delta .
+\]
+Choose $q=2^k\in(N/4,N/2]$. Use the residues of $X=B\cap[1,q]$
+and $Y=(B\cap[q+1,2q])-q$. Translation by $q$ yields
+$\abs{X\dif Y}\le E_N$, and $\abs Y-\abs X=D(2q)-2D(q)$.
+Every new residue of $X+S_q$ comes from a new point of $C$ in
+$[1,2q]$ or a member of $Y\dif X$. Hence
+\[
+          \abs{X+S_q}-\abs X\le(\ell+3)E_N+\Delta .
+\]
+If $(\ell+1)E_N>(1-\alpha)q/4$, the desired estimate already follows
+for large $N$. Otherwise $\alpha\le\abs X/q\le(1+\alpha)/2$
+for large $N$. The first part with $\delta/2$ gives a lower bound
+of $q\alpha(1-\alpha)\Gain_{\delta/2}(k)/2$ for the last left side.
+As $k=\log_2 N+O(1)$, the slack in $\delta$ absorbs the factor
+$O(\ell)$ and $\Delta=o(N\Gain_{\delta/2}(k))$. This proves the
+second assertion.
+\end{proof}
+
+\section*{Proof and verification scope}
+
+The mathematical argument is written. In particular, the use of
+the quantitative Subspace Theorem, the geometric counts, integration,
+choice of parameters and Fourier and prefix arguments are on paper.
+The \href{\repo}{accompanying repository} contains this article and
+its source, exact integer tests of the arrays and the transfer, and a
+partial Lean 4 formalization. Lean checks the dyadic separation and
+the single-site transfer in Lemma~\ref{l:copy}, the spread of marked
+bands given the common gap in Lemma~\ref{l:scales}, and the geometric
+summation and final absorption used in Lemma~\ref{l:iteration}.
+Finite experiments play no role in the asymptotic proof.
+
+\paragraph{Acknowledgements.}
+I thank Cinna Davis for making the triangle method and its application
+to this problem public, and V\'ictor G\'omez for the Fourier formulation.
+I used OpenAI Codex extensively in developing and checking the
+mathematical arguments, writing this article, programming and
+formalization. The wider investigation also included exploratory
+work with Anthropic Claude.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T.~F.~Bloom (ed.),
+\href{https://www.erdosproblems.com/1146}{Erd\H os Problem 1146}, accessed 22 December 2026.
+See also the
+\href{https://erdosproblemaday.com/problem/1146}{statement with zero adjoined}.
+
+\bibitem{cube} C.~Davis, with OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1146-expansion/cube-sections/}{Binary digit changes and expansion by 3-smooth numbers},
+online research note, 2026.
+
+\bibitem{subspace} C.~Davis, with OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1146-expansion/subspace/}{A near-quadratic bound for binary digit changes},
+online research note, 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/fe3cce1ac8ecd8016a206100f1fb5013b58b3795/results/erdos-1146-expansion/subspace.md}{Source version}.
+
+\bibitem{ef} J.-H.~Evertse and R.~G.~Ferretti,
+\href{https://doi.org/10.4007/annals.2013.177.2.4}{A further improvement of the Quantitative Subspace Theorem},
+\emph{Annals of Mathematics} \textbf{177} (2013), 513--590.
+
+\bibitem{gomez} V.~G\'omez,
+\href{https://github.com/machbel/erdos-1146/tree/e6ef9a2d1f39894958c89d825e581b197439f99c}{Erd\H os problem 1146, Fourier approach and results},
+online research notes, 2026.
+
+\bibitem{near} V.~G\'omez,
+\href{https://github.com/machbel/erdos-1146/blob/e6ef9a2d1f39894958c89d825e581b197439f99c/notes/near_converse.md}{A finite reformulation, a near-converse to Theorem 1, and a digit barrier for every proof},
+online research note, 2026.
+\end{thebibliography}
+\end{document}
