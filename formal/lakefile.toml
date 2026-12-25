@@ -1,5 +1,5 @@
 name = "DigitChanges"
-version = "1.0.0"
+version = "1.0.1"
 defaultTargets = ["Audit"]
 moreLeanArgs = ["-s65536", "-DwarningAsError=true"]
 
@@ -16,3 +16,9 @@ name = "Transfer"
 
 [[lean_lib]]
 name = "Close"
+
+[[lean_lib]]
+name = "Edge"
+
+[[lean_lib]]
+name = "Gap"

@@ -30,7 +30,7 @@
 \begin{center}
 {\LARGE\bfseries\color{ink} Effective expansion by 3-smooth numbers\par}
 \medskip
-{\large Javi Lopez}\qquad 22 December 2026
+{\large Javi Lopez}\qquad 22 December 2026, revised 25 December 2026
 \end{center}
 
 \begin{abstract}
@@ -226,8 +226,8 @@ $2h$, so
 For $R\ge2^{40}p^8 K^4$, this gives $h>\max(2,d^{2(p+1)d})$,
 using $d\le p(p+1)K$. Smaller $R$ mark only $O_p(\log K)$ bands.
 
-For clarity we give the discretization in the quantitative Subspace
-Theorem. Set $\rho=1/(2(p+1))$ and
+Fix the dimension and the three root indices. These determine all
+three lists of forms, independently of $a,H,x_0$ and the scale. Set $\rho=1/(2(p+1))$ and
 $\|z\|_v=\max_i|z_i|_v$. The numbers
 \[
         \log_h \left(\frac{|L_{iv}(z)|_v}{\|z\|_v}\right)
@@ -237,17 +237,24 @@ integrality at the finite places. Their sum is less than $-d-2\rho$
 by \eqref{prod} and primitivity. Round them upwards to multiples
 of $\rho/(3d)$, then increase some entries, keeping them nonpositive
 and on the same mesh, until the sum equals $-d-\rho$. This is
-possible since the total rounding is at most $\rho$. There are at most
+possible since the total rounding is at most $\rho$ and
+$3d(d+\rho)/\rho$ is integral. There are at most
 $(1+3d(d+\rho)/\rho)^{3d}$ resulting patterns.
 
-Apply Evertse and Ferretti \cite[Theorem 3.1]{ef} for each pattern,
-over $\mathbb Q$ with $S=\{\infty,2,3\}$, their parameter $\rho$
-in place of $\varepsilon$, field degrees one, at most $3d$ distinct
-forms and determinants of absolute value one. Their modified heights
-of forms are at most two, and \eqref{lower-height} ensures the large
-height condition. The bound in their (3.10) is $\exp(O_p(d\log d))$
-or smaller. Thus, for each dimension and choice of roots, all possible
-vectors are in at most $\exp(O_p(d\log d))$ proper rational subspaces.
+Apply Evertse and Ferretti \cite[Theorem 3.1]{ef} over $\mathbb Q$
+with $S=\{\infty,2,3\}$ and $\varepsilon=\rho$ for each pattern.
+Here are their hypotheses in order. The three systems are bases by
+unimodularity (3.1). The coefficients are $0,\pm1$, so adjoining a
+leading 1 gives inhomogeneous height $H^*(L)=1$ and the field degree
+is one (3.2). There are at most $3d$ forms (3.3). The pattern has sum
+$-d-\rho$ and every entry is nonpositive (3.4--5). Each normalized
+determinant has absolute value one (3.6). The vector is rational, hence
+fixed by Galois, and has projective height $h$ by primitivity. Rounding
+up proves their (3.7), and \eqref{lower-height} gives
+$h>d^{d/\rho}$ as required by (3.9).
+Multiplying the bound in (3.10) by the number of patterns gives at
+most $\exp(O_p(d\log d))$ proper rational subspaces for these roots
+across \emph{all} arrays.
 
 In each such subspace fix one nontrivial rational linear relation,
 written in coordinates rooted at 1 as
@@ -428,9 +435,17 @@ $F_p(H',a)\le F_p(H,a)$ and $(H/H')^2\le(8192p^2)^2\le D$.
 The assertion follows by induction.
 
 In the remaining case $H$ is not bad, since otherwise the dyadic band
-containing it would be marked. Apply Lemma~\ref{l:cost}. Sides below
-$4096p$ cost at most $8192pF$ by \eqref{area}. For the marked bands
-with $b\ge4096p$, the strip contributions from Lemma~\ref{l:copy} sum to
+containing it would be marked. Apply Lemma~\ref{l:cost}.
+First include all sides below one and the \emph{whole} of each
+marked band whose lower endpoint $b$ is below $4096p$.
+This includes the part above the cutoff when $b<4096p<2b$.
+Each such side satisfies $r<8192p$ and $r^{1-\eps}\le8192p$,
+so \eqref{area} bounds their total cost by
+\[
+  \sum r^{2-\eps}\le8192p\sum r\le8192p(H+F)\le16384pF .
+\]
+For the remaining marked bands $b\ge4096p$, the strip contributions
+from Lemma~\ref{l:copy} sum to
 at most
 \[
   3200pH\,\frac{(H/(4096p^2))^{1-\eps}}{1-2^{-(1-\eps)}}
@@ -445,9 +460,9 @@ is at most
 \]
 The marks have distinct indices $\B(b)$, so
 \[
-   96 H^{2-\eps}\le (4+8192p)F
+   96 H^{2-\eps}\le (4+16384p)F
            + 2^{33}p^2 F\sum_{j=0}^{\B(H)}D^j
-          \le (4+8192p+2^{34}p^2 D^{\B(H)})F .
+          \le (4+16384p+2^{34}p^2 D^{\B(H)})F .
 \]
 This proves the induction step.
 \end{proof}
@@ -528,8 +543,9 @@ $[H,2H)$ or $(k-1024H,k-512H]$. Give mass $1/f(H)$ to each pair
       i\in\bigcup_{d\text{ in group}}\{d-H,\ldots,d-1\},
           \qquad 0\le j<M_1(H)
 \]
-at $s=2^i3^j$, adding masses on coincidences. There are $O(H^2)$
-pairs, and $s\le2^k$ since $j\theta<512H$. Taking $i=d-h$ shows
+at $s=2^i3^j$, adding masses on coincidences. The two ranges of $d$ give at most
+$2H+513H=515H$ values of $i$, and $M_1(H)\le324H$.
+Thus there are $O(H^2)$ pairs and $s\le2^k$ since $j\theta<512H$. Taking $i=d-h$ shows
 that at least $f(H)$ pairs for this frequency give unrounded distance
 at least $1/24-1/128$. The total cost before normalization is
 therefore bounded below by an absolute positive constant for each
@@ -602,7 +618,9 @@ $[1,2q]$ or a member of $Y\dif X$. Hence
           \abs{X+S_q}-\abs X\le(\ell+3)E_N+\Delta .
 \]
 If $(\ell+1)E_N>(1-\alpha)q/4$, the desired estimate already follows
-for large $N$. Otherwise $\alpha\le\abs X/q\le(1+\alpha)/2$
+for large $N$, since $\ell\asymp\log\log N$ and
+$\Gain_\delta(\log N)=o(1/\ell)$.
+Otherwise $\alpha\le\abs X/q\le(1+\alpha)/2$
 for large $N$. The first part with $\delta/2$ gives a lower bound
 of $q\alpha(1-\alpha)\Gain_{\delta/2}(k)/2$ for the last left side.
 As $k=\log_2 N+O(1)$, the slack in $\delta$ absorbs the factor
@@ -618,9 +636,11 @@ choice of parameters and Fourier and prefix arguments are on paper.
 The \href{\repo}{accompanying repository} contains this article and
 its source, exact integer tests of the arrays and the transfer, and a
 partial Lean 4 formalization. Lean checks the dyadic separation and
-the single-site transfer in Lemma~\ref{l:copy}, the spread of marked
-bands given the common gap in Lemma~\ref{l:scales}, and the geometric
-summation and final absorption used in Lemma~\ref{l:iteration}.
+the single-site transfer in Lemma~\ref{l:copy}. In Lemma~\ref{l:scales}
+it checks the valuation tie, the fixed gap and the count of marked
+bands from any finite list of gaps. In Lemma~\ref{l:iteration} it
+checks the cost of the small bands, geometric summation and absorption
+with the revised constants.
 Finite experiments play no role in the asymptotic proof.
 
 \paragraph{Acknowledgements.}
@@ -628,8 +648,10 @@ I thank Cinna Davis for making the triangle method and its application
 to this problem public, and V\'ictor G\'omez for the Fourier formulation.
 I used OpenAI Codex extensively in developing and checking the
 mathematical arguments, writing this article, programming and
-formalization. The wider investigation also included exploratory
-work with Anthropic Claude.
+formalization. Anthropic Claude contributed to exploration and
+identified a band straddling the cutoff in the first version of
+Lemma~\ref{l:iteration}. The revised estimate above includes that
+band. All theorem statements are unchanged.
 
 \begin{thebibliography}{9}
 \bibitem{erdos} T.~F.~Bloom (ed.),

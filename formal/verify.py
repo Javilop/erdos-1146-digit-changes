@@ -12,14 +12,20 @@ Audit.site_transfer
 Audit.scale_ratio
 Audit.band_spread
 Audit.charge_sum
-Audit.close_recurrence'''.split())
+Audit.close_recurrence
+Audit.short_side
+Audit.small_charge
+Audit.absorb_bands
+Audit.tied_minimum
+Audit.fixed_gap
+Audit.cover_gaps'''.split())
 standard = {"propext", "Classical.choice", "Quot.sound"}
 source = Path("Audit.lean").read_text(encoding="utf-8")
 
 
 def run(path):
-    return sp.run(["lean", "-j1", "-s65536", "-DwarningAsError=true", str(path)],
-                  text=True, stdout=sp.PIPE, stderr=sp.STDOUT, timeout=300)
+    return sp.run(["lean", "-j1", "-E", "hasSorry", "-Dformat.width=1000000", "-s65536", "-DwarningAsError=true", str(path)],
+                  text=True, stdout=sp.PIPE, stderr=sp.STDOUT, timeout=420)
 
 
 result = run("Audit.lean")
@@ -32,6 +38,12 @@ if len(rows) != len(names) or {n for n, _ in rows} != names:
 if any(not set(s.split(", ")) <= standard for n, s in rows):
     raise SystemExit("unexpected axioms")
 for label, old, new in [
+    ("cutoff", "r < 8192*p", "r < 4096*p"),
+    ("edge-cost", "≤ 16384*p*F", "≤ 8192*p*F"),
+    ("recurrence-constants", "D ^ (B+1)", "D ^ B"),
+    ("minimum-tie", "i ≠ j ∧ padicValRat", "i = j ∧ padicValRat"),
+    ("signed-gap", "v i - v j =", "v j - v i ="),
+    ("anchors", "X.card * (d+e+2)", "X.card * (d+e+1)"),
     ("mod-three", "% 3 ≠ 0", "% 3 = 0"),
     ("dyadic", "+ 1 ≤ 24 * |n|", "+ 2 ≤ 24 * |n|"),
     ("perturbation", "24 * |e| <", "12 * |e| <"),

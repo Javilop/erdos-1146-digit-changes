@@ -1,6 +1,8 @@
 module
 public import Transfer
 public import Close
+public import Edge
+public import Gap
 
 public section
 namespace Interface
@@ -39,6 +41,49 @@ theorem close_recurrence {D F U : α} (B : ℕ) (hD : 2 ≤ D) (hF : 0 ≤ F)
     (h : U ≤ D/2 * F + (D/4) * ∑ n ∈ Finset.range (B+1), D^n * F) :
     U ≤ D^(B+1) * F := Audit.close_recurrence B hD hF h
 
+theorem short_side {p r : ℝ} (hp : 32 ≤ p)
+    (h : r < 1 ∨ ∃ b : ℝ, b ≤ r ∧ r < 2*b ∧ b < 4096*p) :
+    r < 8192*p :=
+  Audit.short_side hp h
+
+theorem small_charge {ι : Type*} (s : Finset ι) (r : ι → ℝ)
+    {p H F ε : ℝ} (hp : 32 ≤ p) (he : 0 ≤ ε) (he' : ε ≤ 1) (hh : H ≤ F)
+    (hr : ∀ i ∈ s, 0 < r i)
+    (ht : ∀ i ∈ s, r i < 1 ∨ ∃ b : ℝ, b ≤ r i ∧ r i < 2*b ∧ b < 4096*p)
+    (hs : ∑ i ∈ s, r i ≤ H + F) :
+    ∑ i ∈ s, (r i) ^ ((2:ℝ) - ε) ≤ 16384*p*F :=
+  Audit.small_charge s r hp he he' hh hr ht hs
+
+theorem absorb_bands {p U F D : ℝ} (B : ℕ) (hp : 32 ≤ p) (hf : 0 ≤ F)
+    (hd : D = 2^100*p^8)
+    (hc : 96*U ≤ (4+16384*p)*F +
+      (2^33*p^2) * ∑ n ∈ Finset.range (B+1), D^n * F) :
+    U ≤ D ^ (B+1) * F :=
+  Audit.absorb_bands B hp hf hd hc
+
+theorem tied_minimum {q : ℕ} [Fact q.Prime] {ι : Type*} (f : ι → ℚ) (s : Finset ι) (hne : s.Nonempty)
+    (hn : ∀ i ∈ s, f i ≠ 0) (hs : ∑ i ∈ s, f i = 0) :
+    ∃ i ∈ s, ∃ j ∈ s, i ≠ j ∧ padicValRat q (f i) = padicValRat q (f j) ∧
+      ∀ k ∈ s, padicValRat q (f i) ≤ padicValRat q (f k) :=
+  Audit.tied_minimum (q := q) f s hne hn hs
+
+theorem fixed_gap (q : ℕ) [Fact q.Prime] (s : Finset ℕ) (e x : ℕ → ℚ) (v : ℕ → ℤ)
+    (c : ℤ) (hne : s.Nonempty) (he : ∀ i ∈ s, e i ≠ 0) (hx : ∀ i ∈ s, x i ≠ 0)
+    (hv : ∀ i ∈ s, padicValRat q (x i) = c - v i)
+    (hs : ∑ i ∈ s, e i * x i = 0) :
+    ∃ i ∈ s, ∃ j ∈ s, j < i ∧
+      v i - v j = padicValRat q (e i) - padicValRat q (e j) :=
+  Audit.fixed_gap q s e x v c hne he hx hv hs
+
+theorem cover_gaps {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
+    {p K : α} {d e : ℕ} (hp : 32 ≤ p) (hk : 0 < K)
+    (hk' : p*(p+1)*K ≤ 2^d) (he : K ≤ 2^e)
+    (X : Finset α) (M : Set ℕ)
+    (hit : ∀ i ∈ M, ∃ x ∈ X, ∃ R : α, 2^i ≤ R ∧ R ≤ 2*K*2^i ∧
+        R/(p*K) ≤ x ∧ x ≤ (p+1)*R) :
+    ∃ B : Finset ℕ, M ⊆ ↑B ∧ B.card ≤ X.card * (d+e+2) :=
+  Audit.cover_gaps hp hk hk' he X M hit
+
 end Interface
 
 #print axioms Audit.dyadic_mod_three
@@ -49,3 +94,9 @@ end Interface
 #print axioms Audit.band_spread
 #print axioms Audit.charge_sum
 #print axioms Audit.close_recurrence
+#print axioms Audit.short_side
+#print axioms Audit.small_charge
+#print axioms Audit.absorb_bands
+#print axioms Audit.tied_minimum
+#print axioms Audit.fixed_gap
+#print axioms Audit.cover_gaps

@@ -10,3 +10,7 @@ formal/logs/
 
 .venv/
 *.toc
+
+formal/*.ir
+formal/*.ir.sig
+formal/*.olean*

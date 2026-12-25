@@ -5,10 +5,10 @@ authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "1.0.0"
+version: "1.0.1"
 license: MIT
 repository-code: "https://github.com/Javilop/erdos-1146-digit-changes"
-date-released: 2026-12-22
+date-released: 2026-12-25
 preferred-citation:
   type: unpublished
   title: "Effective expansion by 3-smooth numbers"
