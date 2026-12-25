@@ -55,6 +55,8 @@ bash ci/check.sh
 
 The proof is partially formalized. The subspace theorem and its application, geometry, counting and integration, asymptotics, Fourier argument and prefix reduction are written mathematics. The finite tests do not establish an asymptotic bound.
 
+A [separate verification guide](VERIFICATION-GUIDE-n5g6n5.md) checks the application of Evertse and Ferretti's Theorem 3.1 in Lemma 3 hypothesis by hypothesis, together with the averaging in Lemma 4, the area and multiplicity bounds, Section 5 and Theorem 7.
+
 ## Credit and licensing
 
 Javi Lopez used OpenAI Codex extensively for research, proof development, testing, formalization, programming and writing. Anthropic Claude contributed to the exploratory work and detected the band crossing the cutoff in Lemma 6. The paper credits prior work and gives links to the sources.
